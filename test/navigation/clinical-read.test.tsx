@@ -205,7 +205,7 @@ describe('prontuário de leitura', () => {
     expect(router.state.location.search).toEqual({ therapy: 'therapy-1' })
   })
 
-  it('renderiza o histórico completo de doses, a dose vigente, a anterior e a meta', async () => {
+  it('renderiza o histórico completo de doses, a dose vigente e a meta', async () => {
     const api = stubApi(clinicalRoutes())
     await renderAt('/patient/patient-1?therapy=therapy-1')
 
@@ -219,9 +219,8 @@ describe('prontuário de leitura', () => {
         screen.getByText('Concentração e Volume Vigentes').parentElement,
       ).toHaveTextContent('1:100 - 0,3ml')
     })
-    expect(screen.getByTitle(/dose administrada anterior/i)).toHaveTextContent(
-      '1:1.000 - 0,2ml',
-    )
+    // A dose anterior saiu do card de resumo (commit 0dfbd24).
+    expect(screen.queryByTitle(/dose administrada anterior/i)).toBeNull()
 
 
 
