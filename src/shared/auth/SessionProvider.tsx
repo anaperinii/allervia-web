@@ -53,10 +53,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setForcedAnonymous(true)
       usePatientStore.setState({ selectedPatient: null, applications: [] })
       useUserStore.getState().syncFromAccount(null)
-      void queryClient.cancelQueries()
-      queryClient.removeQueries({
-        predicate: (query) => query.meta?.public !== true,
-      })
+      const isPrivate = (query: { meta?: Record<string, unknown> }) =>
+        query.meta?.public !== true
+      void queryClient.cancelQueries({ predicate: isPrivate })
+      queryClient.removeQueries({ predicate: isPrivate })
     })
     return () => setUnauthenticatedHandler(null)
   }, [queryClient])
